@@ -138,19 +138,19 @@ The core Toeplitz factorisation uses the Generalised Schur Algorithm (O(*n* log�
 instead of Durbin-Levinson (O(*n*²)), and data gaps are handled exactly: the gap
 matrix is built directly from the two Gohberg–Semencul vectors of the Toeplitz
 solver.  Hector v3.2 runs on a single core, Hector v2.2 used eight threads; the
-speedup still grows with series length — up to ~28× at 40 years without gaps,
-and ~10× with 10% gaps:
+speedup still grows with series length — up to ~23× at 40 years without gaps,
+and up to ~17× with 10% gaps:
 
 | Series | Gaps | Hector v3.2 (s) | Hector C++ v2.2 (s) | Speedup |
 |:---    |  ---:|             ---:|                 ---:|    ---: |
-| 10 yr  |   0% |            1.13 |                 3.0 |    2.6× |
-| 20 yr  |   0% |            1.54 |                 6.7 |    4.3× |
-| 30 yr  |   0% |            2.28 |                25.1 |   11.0× |
-| 40 yr  |   0% |            2.50 |                69.1 |   27.6× |
-| 10 yr  |  10% |            1.68 |                 4.5 |    2.7× |
-| 20 yr  |  10% |            3.71 |                16.4 |    4.4× |
-| 30 yr  |  10% |            8.87 |                60.2 |    6.8× |
-| 40 yr  |  10% |           14.72 |               154.6 |   10.5× |
+| 10 yr  |   0% |            1.13 |                3.06 |    2.7× |
+| 20 yr  |   0% |            1.53 |                6.65 |    4.4× |
+| 30 yr  |   0% |            2.49 |                23.2 |    9.3× |
+| 40 yr  |   0% |            2.88 |                66.7 |     23× |
+| 10 yr  |  10% |            1.45 |                4.56 |    3.1× |
+| 20 yr  |  10% |            2.78 |                16.5 |    5.9× |
+| 30 yr  |  10% |            5.94 |                60.4 |     10× |
+| 40 yr  |  10% |            8.94 |                 153 |     17× |
 
 *Median of ten realisations on an Apple M4 (one core for v3.2, eight threads for
 v2.2), GGM+White noise model, annual and semi-annual signals, offset estimation
