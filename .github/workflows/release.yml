@@ -36,7 +36,7 @@ jobs:
 
   build_macos:
     name: macOS arm64 wheels
-    runs-on: macos-14   # Apple Silicon runner
+    runs-on: macos-15   # Apple Silicon runner (macos-14 retired by GitHub, Nov 2026)
     steps:
       - uses: actions/checkout@v5
       - name: Install FFTW3
@@ -45,7 +45,8 @@ jobs:
         env:
           CIBW_BUILD: "cp310-macosx_arm64 cp311-macosx_arm64 cp312-macosx_arm64 cp313-macosx_arm64 cp314-macosx_arm64"
           CIBW_ARCHS_MACOS: "arm64"
-          CIBW_ENVIRONMENT_MACOS: "FFTW_DIR=/opt/homebrew MACOSX_DEPLOYMENT_TARGET=14.0"
+          # Homebrew's fftw on the macos-15 runner targets macOS 15.0; delocate fails if the wheel targets less
+          CIBW_ENVIRONMENT_MACOS: "FFTW_DIR=/opt/homebrew MACOSX_DEPLOYMENT_TARGET=15.0"
         run: pipx run cibuildwheel --platform macos --output-dir wheelhouse
       - uses: actions/upload-artifact@v6
         with:
