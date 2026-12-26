@@ -27,7 +27,7 @@ def main():
 
     if len(args)!=6:
         print("Correct input: date2MJD year month day hour minute second")
-        sys.exit()
+        sys.exit(1)
     else:
         year  = int(args[0])
         month = int(args[1])

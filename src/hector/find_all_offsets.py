@@ -339,6 +339,7 @@ def main():
         threshold = CHI2_3_0001 if use_ncf else 20.0
 
     start_time = time.time()
+    failed = []          # stations that could not be processed
 
     #--- Ensure output directory exists
     Path('pre_files').mkdir(exist_ok=True)
@@ -366,6 +367,7 @@ def main():
             ncf_path = Path('stage_files') / f"{station}.ncf"
             if not ncf_path.exists():
                 print(f'  WARNING: {ncf_path} not found, skipping')
+                failed.append(station)
                 continue
 
             offsets = _multivariate_forward_search(
@@ -411,6 +413,7 @@ def main():
             ret = os.system(f'{_REMOVEOUTLIERS} -i removeoutliers.ctl')
             if ret != 0:
                 print(f'  WARNING: removeoutliers failed for {station}')
+                failed.append(station)
                 continue
 
             #--- Step 2: find offsets
@@ -419,6 +422,7 @@ def main():
             ret = os.system(f'{_FINDOFFSETS} -i findoffsets.ctl')
             if ret != 0:
                 print(f'  WARNING: findoffsets failed for {station}')
+                failed.append(station)
                 continue
 
             #--- Collect per-station JSON output
@@ -430,3 +434,7 @@ def main():
             json.dump(all_results, fp, indent=4)
 
     print("\n--- {0:8.3f} s ---\n".format(time.time() - start_time))
+
+    if failed:
+        print('ERROR: failed for {0:s}'.format(', '.join(failed)))
+        sys.exit(1)

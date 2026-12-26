@@ -99,7 +99,7 @@ def create_h(m,noisemodel,dt,ts_format,control):
             kappa = float(input())
             if kappa<-2.0-EPS or kappa>2.0+EPS:
                 print('kappa shoud lie between -2 and 2 : {0:f}'.format(kappa))
-                sys.exit()
+                sys.exit(1)
             d = -kappa/2.0
             print('power-law noise amplitude: ', end='')
         elif noisemodel=='Flicker':
@@ -113,7 +113,7 @@ def create_h(m,noisemodel,dt,ts_format,control):
             sigma *= math.pow(dt/365.25,0.5*d)  # Already adjust for scaling
         else:
             print('unknown scaling: {0:s}'.format(ts_format))
-            sys.exit()
+            sys.exit(1)
 
         h[0] = 1.0;
         for i in range(1,m):
@@ -126,12 +126,12 @@ def create_h(m,noisemodel,dt,ts_format,control):
             phi = float(input())
             if phi<0.0 or phi>1.0+EPS:
                 print('1-phi should lie between 0 and 1: {0:f}'.format(phi))
-                sys.exit()
+                sys.exit(1)
         print('spectral index kappa: ', end='')
         kappa = float(input())
         if kappa<-2.0-EPS or kappa>2.0+EPS:
             print('kappa shoud lie between -2 and 2 : {0:f}'.format(kappa))
-            sys.exit()
+            sys.exit(1)
         d = -kappa/2.0
         print('power-law noise amplitude: ', end='')
         sigma = float(input())
@@ -139,7 +139,7 @@ def create_h(m,noisemodel,dt,ts_format,control):
             sigma *= math.pow(dt/365.25,0.5*d)  # Already adjust for scaling
         else:
             print('unknown scaling: {0:s}'.format(ts_format))
-            sys.exit()
+            sys.exit(1)
         h[0] = 1.0;
         for i in range(1,m):
             h[i] = (d+i-1.0)/i * h[i-1] * (1.0-phi)
@@ -238,7 +238,7 @@ def create_h(m,noisemodel,dt,ts_format,control):
 
     else:
         print('Unknown noisemodel: {0:s}'.format(noisemodel))
-        sys.exit()
+        sys.exit(1)
 
 
     return [sigma,h]
@@ -336,7 +336,7 @@ def main():
             t[i] = t[i-1] + dt
     else:
         print('problem, not implemented yet....')
-        sys.exit()
+        sys.exit(1)
 
     #--- Create random number generator
     #--- RandomSeed gives reproducible AND independent runs (different

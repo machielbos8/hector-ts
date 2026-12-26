@@ -72,7 +72,7 @@ class DesignMatrix(metaclass=SingletonMeta):
             degree_polynomial = 1;
         if (degree_polynomial<0 or degree_polynomial>12):
             print("Only polynomial degrees between 0 and 12 are allowed")
-            sys.exit()
+            sys.exit(1)
       
         self._read_component_counts(control)
         self._read_multivariate(control)
@@ -83,7 +83,7 @@ class DesignMatrix(metaclass=SingletonMeta):
         m = len(self.ts.data.index)
         if m==0:
             print('Zero length of time series!? am crashing...')
-            sys.exit()
+            sys.exit(1)
        
         #--- Reference epoch for the nominal bias (t=th column in H)
         try:
@@ -96,7 +96,7 @@ class DesignMatrix(metaclass=SingletonMeta):
         else:
             if not isinstance(reference_epoch,list) or len(reference_epoch)!=3:
                 print('Correct usage: ReferenceEpoch year month day')
-                sys.exit()
+                sys.exit(1)
             [year,month,day] = reference_epoch
             self.th = compute_mjd(year,month,day,0,0,0.0)
  
@@ -232,7 +232,7 @@ class DesignMatrix(metaclass=SingletonMeta):
                 fname_multivariate = control.params["MultiVariateFile"]
             except KeyError:
                 print('estimatemultivariate requires MultiVariateFile keyword')
-                sys.exit()
+                sys.exit(1)
 
             try:
                 mdir = Path(control.params["MultiVariateDir"])
@@ -255,7 +255,7 @@ class DesignMatrix(metaclass=SingletonMeta):
                     chan_names = []
                 if not chan_names:
                     print('MultiVariateFile is ncf but MultiVariateSignals not set')
-                    sys.exit()
+                    sys.exit(1)
 
                 from hector.ncf import NCF
                 t_sig, channels, _, _ = NCF().read(str(fpath))
@@ -279,7 +279,7 @@ class DesignMatrix(metaclass=SingletonMeta):
                             y_sig.append(float(cols[1]))
                 except OSError:
                     print('Cannot open MultiVariateFile: {}'.format(fpath))
-                    sys.exit()
+                    sys.exit(1)
 
                 self._geo_t = np.array(t_sig)
                 self._geo_signals = np.array(y_sig)[:, None]  # shape (n, 1)
@@ -365,11 +365,11 @@ class DesignMatrix(metaclass=SingletonMeta):
             if self._geo_t[0] > t_obs[0] + EPS:
                 print('Geophysical signal starts too late: {:.4f} > {:.4f}'.format(
                     self._geo_t[0], t_obs[0]))
-                sys.exit()
+                sys.exit(1)
             if self._geo_t[-1] < t_obs[-1] - EPS:
                 print('Geophysical signal ends too soon: {:.4f} < {:.4f}'.format(
                     self._geo_t[-1], t_obs[-1]))
-                sys.exit()
+                sys.exit(1)
             k_geo = self.n_degrees + 2*self.n_periods + self.n_offsets + \
                     self.n_postseismicexp + self.n_postseismiclog + self.n_ssetanh
             for j in range(self.n_channels):

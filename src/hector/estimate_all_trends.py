@@ -172,19 +172,37 @@ def create_estimatespectrum_ctl_file_ncf(station, channel):
         fp.write("Verbose               no\n")
 
 
-# ── JSON helper ───────────────────────────────────────────────────────────────
+# ── helpers ───────────────────────────────────────────────────────────────────
+
+def _run(command, what, failed):
+    """Run one Hector program; on failure report it and add 'what' to failed.
+
+    The exit code must be checked: after a failed estimatetrend the file
+    estimatetrend.json is still that of the PREVIOUS station.
+
+    Returns:
+        True if the program succeeded
+    """
+    if os.system(command) == 0:
+        return True
+    print('  WARNING: {0:s} failed for {1:s}'.format(command.split()[0], what),
+          flush=True)
+    if what not in failed:
+        failed.append(what)
+    return False
+
 
 def _load_estimatetrend_json():
     """Read and return estimatetrend.json, or exit with an error."""
     if not os.path.exists('estimatetrend.json'):
         print('There is no estimatetrend.json')
-        sys.exit()
+        sys.exit(1)
     try:
         with open('estimatetrend.json', 'r') as fp:
             return json.load(fp)
     except Exception:
         print('Could not read estimatetrend.json')
-        sys.exit()
+        sys.exit(1)
 
 
 #===============================================================================
@@ -240,7 +258,7 @@ def main():
 
     if len(mom_stations) == 0 and len(ncf_stations) == 0:
         print('Could not find any .mom or .ncf file in obs_files')
-        sys.exit()
+        sys.exit(1)
 
     #--- Output directories (only needed for mom)
     if mom_stations:
@@ -250,22 +268,26 @@ def main():
             os.makedirs('mom_files')
 
     output = {}
+    failed = []     # stations (or station/channel) for which a program failed
 
     #--- mom loop ────────────────────────────────────────────────────────────
     for station in mom_stations:
         print(station)
 
         create_removeoutliers_ctl_file(station)
-        os.system('removeoutliers')
+        if not _run('removeoutliers', station, failed):
+            continue
 
         create_estimatetrend_ctl_file(station, noisemodels, useRMLE, noseasonal, phi)
-        os.system('estimatetrend' + ('' if nograph else ' -png'))
+        if not _run('estimatetrend' + ('' if nograph else ' -png'), station,
+                    failed):
+            continue
 
         output[station] = _load_estimatetrend_json()
 
         if not nograph:
             create_estimatespectrum_ctl_file(station)
-            os.system('estimatespectrum -model -png')
+            _run('estimatespectrum -model -png', station, failed)
 
     #--- ncf loop ────────────────────────────────────────────────────────────
     if ncf_stations:
@@ -275,27 +297,34 @@ def main():
             os.makedirs('mom_files')
 
     for station in ncf_stations:
-        output[station] = {}
-
         # removeoutliers processes e, n, u in one pass
         create_removeoutliers_ctl_file_ncf(station)
-        os.system('removeoutliers')
+        if not _run('removeoutliers', station, failed):
+            continue
+        output[station] = {}
 
         for channel in ('e', 'n', 'u'):
-            print('{0:s}/{1:s}'.format(station, channel))
+            name = '{0:s}/{1:s}'.format(station, channel)
+            print(name)
 
             create_estimatetrend_ctl_file_ncf(station, channel, noisemodels,
                                                useRMLE, noseasonal, phi)
-            os.system('estimatetrend' + ('' if nograph else ' -png'))
+            if not _run('estimatetrend' + ('' if nograph else ' -png'), name,
+                        failed):
+                continue
 
             output[station][channel] = _load_estimatetrend_json()
 
             if not nograph:
                 create_estimatespectrum_ctl_file_ncf(station, channel)
-                os.system('estimatespectrum -model -png')
+                _run('estimatespectrum -model -png', name, failed)
 
     #--- Save combined results
     with open('hector_estimatetrend.json', 'w') as fp:
         json.dump(output, fp, indent=4)
 
     print("--- {0:8.3f} s ---\n".format(float(time.time() - start_time)))
+
+    if failed:
+        print('ERROR: failed for {0:s}'.format(', '.join(failed)))
+        sys.exit(1)

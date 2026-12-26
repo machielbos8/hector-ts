@@ -177,7 +177,7 @@ class NCF:
         self._require_netcdf4()
         if not os.path.isfile(fname):
             print('File {0:s} does not exist'.format(fname))
-            sys.exit()
+            sys.exit(1)
 
         channels    = {}
         offset_data = {}

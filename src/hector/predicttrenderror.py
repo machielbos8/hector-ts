@@ -73,13 +73,13 @@ def main():
     #--- Read noise model parameters from JSON
     if not os.path.exists(fname):
         print('Cannot find {0:s}'.format(fname))
-        sys.exit()
+        sys.exit(1)
     try:
         with open(fname, 'r') as fp:
             results = json.load(fp)
     except Exception as e:
         print('Could not read {0:s}: {1:s}'.format(fname, str(e)))
-        sys.exit()
+        sys.exit(1)
 
     noisemodels   = results['NoiseModel']
     physical_unit = results['PhysicalUnit']
@@ -87,7 +87,7 @@ def main():
 
     if not time_unit == 'days' and seasonal:
         print('Cannot add seasonal signal when time unit is not days')
-        sys.exit()
+        sys.exit(1)
 
     #--- Detect ARFIMA/ARMA order from JSON so we can write dummy.ctl correctly
     arfima_p = 0
@@ -150,7 +150,7 @@ def main():
         driving_noise = results['driving_noise']
     except KeyError:
         print('Could not find driving_noise in {0:s}'.format(fname))
-        sys.exit()
+        sys.exit(1)
 
     #--- A noise model never has more than 4 scalar parameters
     param = [0.0] * 4
@@ -201,7 +201,7 @@ def main():
 
         else:
             print('Unknown noise model: {0:s}'.format(noisemodel))
-            sys.exit()
+            sys.exit(1)
 
         t += fraction * t_part
 
@@ -250,7 +250,7 @@ def main():
             trend_sigma.append(math.sqrt(C_theta[1, 1]) * 3600.0)
         else:
             print('Unknown time unit: {0:s}'.format(time_unit))
-            sys.exit()
+            sys.exit(1)
 
         tt += dt
         k  += 1

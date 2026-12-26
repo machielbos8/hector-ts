@@ -59,7 +59,7 @@ class Covariance(metaclass=SingletonMeta):
                 self.noisemodel_names = [self.noisemodel_names]
         except Exception as e:
             print(e)
-            sys.exit()
+            sys.exit(1)
 
         #--- Create list of noise model class instances
         self.noisemodels = []
@@ -250,7 +250,7 @@ class Covariance(metaclass=SingletonMeta):
             #--- Sanity check
             if fraction<-EPS:
                 print('Something is wrong, fraction smaller than 0: {0:f}'.format(fraction))
-                sys.exit()
+                sys.exit(1)
             elif fraction<0.0:
                 if self.verbose==True:
                     print('fraction slightly <0: {0:e}, pushing it to hard 0'.format(fraction))
@@ -261,7 +261,7 @@ class Covariance(metaclass=SingletonMeta):
                 fraction = 1.0
             elif fraction>1.0+EPS:
                 print('Something is wrong, fraction larger than 1: {0:f}'.format(fraction))
-                sys.exit()
+                sys.exit(1)
 
             if self.verbose==True:
                 print('{0:s}:'.format(self.noisemodel_names[i]))

@@ -153,7 +153,7 @@ def _covariance_row(m, d, phi):
         if math.isnan(t[i]):
             print("Trouble in paradise!")
             print("i={0:d}, d={1:f}, 1-phi={2:e}".format(i,d,phi))
-            sys.exit()
+            sys.exit(1)
 
     return t
 
@@ -289,7 +289,7 @@ class GGM:
         if fabs(phi) < EPS and d > 0.5:
             print("kappa< -1.0 ({0:f}) : non-stationary".format(kappa))
             print("1-phi: {0:e}".format(phi))
-            sys.exit()
+            sys.exit(1)
 
         return _covariance_row(m, d, phi), k_new
 
@@ -421,7 +421,7 @@ class GGM:
             T = observations.sampling_period        # keep T 
         else:
             print('unknown ts_format {0:s}'.format(observations.ts_format))
-            sys.exit()
+            sys.exit(1)
 
         d, kappa, phi, _ = self._extract_params(k,noise_params)
 

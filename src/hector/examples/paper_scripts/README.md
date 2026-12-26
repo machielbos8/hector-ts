@@ -2,7 +2,8 @@
 
 Numerical experiments of the paper
 
-  Bos, "Faster analysis of GNSS time series", Journal of Geodesy.
+  Bos, M. S. (2026), "Faster analysis of GNSS time series", Journal of
+  Geodesy, in press, https://doi.org/10.1007/s00190-026-02138-6
 
 | Directory        | Paper figures | Contents |
 |------------------|---------------|----------|

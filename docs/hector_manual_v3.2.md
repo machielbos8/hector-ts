@@ -1,9 +1,12 @@
 ---
 tm-title: "Hector"
-tm-subtitle: "User Manual version 3.2.2"
-tm-runhead: "Hector v3.2.2 User Manual"
+tm-subtitle: "User manual, version 3.2.3"
+tm-runhead: "Hector 3.2.3 user manual"
+tm-doctype: "Manual"
 tm-author: "Machiel S. Bos"
-tm-date: "2026"
+tm-ref: "https://github.com/machielbos8/hector-ts"
+tm-date: "December 2026"
+tm-cover-map: "service_manual/figures/cover.pdf"
 bibliography: references_manual.bib
 link-citations: true
 colorlinks: true
@@ -83,10 +86,12 @@ in the control files.
 
 ## How to cite Hector
 
-If you use **Hector version 3.0**, please cite:
+If you use **Hector version 3**, please cite:
 
-> Bos, M. S. (2025). Fast noise analysis and offset detection for continuous
-> GNSS time series. *J. Geod.*, submitted.
+> Bos, M. S. (2026). Faster analysis of GNSS time series. *J. Geod.*, in
+> press, <https://doi.org/10.1007/s00190-026-02138-6>.
+
+(The DOI works as soon as the journal has published the article.)
 
 If you use an **earlier version of Hector** (v1.x or v2.x), please cite:
 
@@ -513,7 +518,8 @@ hector-examples ~/my_hector_work
 
 Since version 3.1.9 the same command also unpacks a `paper_scripts/`
 directory: the numerical experiments of the paper *"Faster analysis of
-GNSS time series"* (Journal of Geodesy), together with the raw results
+GNSS time series"* (Journal of Geodesy, <https://doi.org/10.1007/s00190-026-02138-6>),
+together with the raw results
 measured for that paper, so every figure can be re-created and every
 benchmark re-run.  See `paper_scripts/README.md`; the driver is
 `run_all.py`, and `setup_tools.py` configures the optional external
@@ -734,7 +740,7 @@ The program `estimatetrend` shows the following on the screen:
 
 ```
 ***************************************
-    estimatetrend, version 3.2.2.
+    estimatetrend, version 3.2.3.
 ***************************************
 
 Filename                   : pre_files/TEST.mom
@@ -982,7 +988,7 @@ The output printed on the screen is:
 
 ```
 ***************************************
-    estimatespectrum, version 3.2.2.
+    estimatespectrum, version 3.2.3.
 ***************************************
 
 Filename                   : mom_files/TEST.mom
@@ -2144,7 +2150,7 @@ within 1% of a sampling period of the regular grid. On an absolute MJD
 axis this is satisfied up to roughly **30 kHz**; beyond that, epochs can no
 longer be written precisely enough in MJD, and Hector stops with a clear
 error message rather than guessing which samples are gaps. (Above
-$\sim$800 kHz consecutive MJD epochs are not even representable as distinct
+about 800 kHz consecutive MJD epochs are not even representable as distinct
 doubles.)
 
 For higher rates the solution is a **relative time axis**: let the first
@@ -4228,3 +4234,25 @@ parts of Hector that had no coverage yet, which uncovered two real defects.
    runs, gap-fraction sweep with single-threaded linear algebra, and the
    single-core measurements), archived as version 1.3 at
    https://doi.org/10.5281/zenodo.23833263.
+
+
+## Version 3.2.3
+
+1. **`estimate_all_trends` gave a station that failed the results of the
+   station before it.** When `estimatetrend` stopped with an error, for
+   instance because of an unreadable data file, the results of the previous
+   station were stored under the name of the failed station, without a
+   warning.  This was the case in all versions of Hector 3 up to 3.2.2.
+   Two stations with exactly the same trend and uncertainty in
+   `hector_estimatetrend.json` are a sign of it; analyse the second one
+   again.  The program now reports the station, leaves it out of the
+   results, continues with the next one and ends with exit code 1.
+2. **Every error ends with exit code 1.** A number of error messages, for
+   example for a polynomial degree that is too high or a missing
+   `MultiVariateFile`, were followed by exit code 0, so that a script could
+   not notice the failure.  `find_all_offsets` still continues after a
+   station that fails, but now lists these stations and ends with exit
+   code 1.
+3. The paper *"Faster analysis of GNSS time series"* has been accepted by the
+   Journal of Geodesy: https://doi.org/10.1007/s00190-026-02138-6.
+4. This manual has a new layout.

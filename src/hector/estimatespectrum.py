@@ -211,13 +211,13 @@ def _read_noisemodels_json(json_file):
 
     if os.path.exists(json_file)==False:
         print('There is no {0:s}'.format(json_file))
-        sys.exit()
+        sys.exit(1)
     try:
         with open(json_file,'r') as fp_dummy:
             results = json.load(fp_dummy)
     except:
         print('Could not read {0:s}'.format(json_file))
-        sys.exit()
+        sys.exit(1)
 
     return results['NoiseModel']
 
@@ -307,7 +307,7 @@ def _model_psd_entries(noisemodels, T, fs):
                                     s2*compute_G_ARFIMA(tpi*f/fs,AR,d,MA)))
         else:
             print('Unknown noisemodel: {0:s}'.format(name))
-            sys.exit()
+            sys.exit(1)
 
     return entries
 

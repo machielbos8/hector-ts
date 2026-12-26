@@ -27,7 +27,7 @@ def main():
 
     if len(args)!=1:
         print("Correct input: mjd2date MJD\n");
-        sys.exit()
+        sys.exit(1)
     else:
         mjd = float(args[0])
         [year,month,day,hour,minute,second] = compute_date(mjd)

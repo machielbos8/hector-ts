@@ -51,7 +51,7 @@ class ARFIMA:
 
         if self.p == 0 and self.q == 0:
             print('ARFIMA: AR_p and MA_q cannot both be zero')
-            sys.exit()
+            sys.exit(1)
 
         self.d_fixed   = d_fixed
         self.estimate_d = math.isnan(d_fixed)

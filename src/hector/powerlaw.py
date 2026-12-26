@@ -154,7 +154,7 @@ class Powerlaw:
             T = observations.sampling_period # keep same time unit
         else:
             print('unknown ts_format {0:s}'.format(observations.ts_format))
-            sys.exit()
+            sys.exit(1)
 
         kappa = noise_params[k]
         d     = -0.5*kappa
