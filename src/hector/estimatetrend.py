@@ -76,7 +76,7 @@ def main():
 
     if verbose==True:
         print("\n***************************************")
-        print("    estimatetrend, version 3.2.2.")
+        print("    estimatetrend, version 3.2.3.")
         print("***************************************")
 
    

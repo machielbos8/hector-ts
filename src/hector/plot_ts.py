@@ -170,7 +170,7 @@ def read_text(fname, cx, cy, cy2=None, cy3=None):
 def main():
 
     print("\n**********************************")
-    print("    plot_ts, version 3.2.2.")
+    print("    plot_ts, version 3.2.3.")
     print("**********************************")
 
     parser = argparse.ArgumentParser(

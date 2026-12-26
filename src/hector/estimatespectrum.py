@@ -374,7 +374,7 @@ def main():
 
     if verbose==True:
         print("\n***************************************")
-        print("    estimatespectrum, version 3.2.2.")
+        print("    estimatespectrum, version 3.2.3.")
         print("***************************************")
 
     #--- Get Classes

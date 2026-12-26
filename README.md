@@ -35,7 +35,7 @@ current location (give a different name as argument if you prefer, e.g.
 finish successfully — read its error messages.
 
 The `paper_scripts` directory contains the numerical experiments of the
-paper *"Faster analysis of GNSS time series"* (Journal of Geodesy),
+paper *"Faster analysis of GNSS time series"* (Journal of Geodesy, [doi:10.1007/s00190-026-02138-6](https://doi.org/10.1007/s00190-026-02138-6)),
 together with the raw results measured for the paper, so every figure
 can be re-created directly and every benchmark re-run:
 
@@ -123,13 +123,15 @@ pip install hector-ts
 | `date2mjd` | Convert calendar date to Modified Julian Date |
 | `mjd2date` | Inverse of `date2mjd` |
 | `convert_rlrdata2mom` | Convert PSMSL RLR data to mom format |
-| `predict_error` | Predict trend uncertainty as a function of series length |
+| `predicttrenderror` | Predict trend uncertainty as a function of series length |
 
 ## Reference
 
 If you use Hector in your research, please cite:
 
-> Bos, M.S. (2026). Faster analysis of GNSS time series. *Journal of Geodesy* (submitted).
+> Bos, M. S. (2026). Faster analysis of GNSS time series. *Journal of Geodesy*, in press, <https://doi.org/10.1007/s00190-026-02138-6>
+
+(The DOI works as soon as the journal has published the article.)
 
 ## Performance
 

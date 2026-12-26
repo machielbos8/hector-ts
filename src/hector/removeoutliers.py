@@ -244,7 +244,7 @@ def main():
 
     if verbose==True:
         print("\n***************************************")
-        print("    removeoutliers, version 3.2.2.")
+        print("    removeoutliers, version 3.2.3.")
         print("***************************************")
 
     start_time = time.time()

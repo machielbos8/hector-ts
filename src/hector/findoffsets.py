@@ -61,7 +61,7 @@ def main():
 
     if verbose:
         print("\n***************************************")
-        print("    findoffsets, version 3.2.2.")
+        print("    findoffsets, version 3.2.3.")
         print("***************************************")
 
     #--- Optional offset-detection parameters
